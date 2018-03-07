@@ -4,15 +4,17 @@
 
 # MySQL configuration in Wildfly
 
-* (1) Deploy an MySQL JDBC driver in the Wildfly (2) configure in your Wildfly control panel a MySQL Datasource (Non-XA) to access the database and use `java:/CooperativeEditorDS` as JNDI Name. 
+1. Deploy an MySQL JDBC driver in the Wildfly 
+1. In your Wildfly control panel, configure your a MySQL Datasource (Non-XA) to access the database through the following
+JNI name `java:/CooperativeEditorDS`. 
 
 # Compilation, packaging and installation with Maven
 
-* To use Cooperative Editor project, it`s necessary that you install Maven on your machine. In Ubuntu, and run the following command:
+* The easiest way to use Cooperative Editor project is to install Maven on your machine. In Ubuntu, execute the following command:
 
 ``sudo apt-get install maven`` (note: use maven latest)
 
-* After install Maven, create the `settings.xml` in `.m2 /` directory file in your home or add `${maven.home}/conf/settings.xml` (for more information, please, check, [Maven Web Site](https://maven.apache.org/settings.html)). This file will contain deploy settings, so, modify the below sample of `settings.xml` file according your server configuration:
+* After install Maven, you will need to create the `settings.xml` file in `.m2/` directory. Thus, add this `.m2/settings.xml` in your home or, alternatively, add the `settings.xml` file in Maven installation `${maven.home}/conf/settings.xml` (for more information, please check [Maven Web Site](https://maven.apache.org/settings.html)). The `settings.xml` file will contain information to replace some configurations and deploy Cooperative Editor in Wildfly. So, modify the below sample of `settings.xml` file according your server configuration:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -21,23 +23,24 @@
           xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
     <profiles>
          <profile>
-             <id>wildfly-context</id>
+             <id>Wildfly</id>
              <properties>
-                 <wildfly.username> your username </wildfly.username>
-                 <wildfly.password> your password </wildfly.password>
+                 <wildfly.username>the admin username in wildfly</wildfly.username>
+                 <wildfly.password>the admin password in wildfly</wildfly.password>
              </properties>
          </profile>
          <profile>
-             <id>replace-context</id>
+             <id>CooperativeEditor</id>
              <properties>
-                 <replace.url> your hostname </replace.url>
-                 <replace.port> your port </replace.port>
+                 <replace.url>the url of your wildly server</replace.url>
+                 <replace.port>the port of your wildfly server</replace.port>
+                 <replace.secret>the password of an e-mail account</replace.secret>
              </properties>
          </profile>
     </profiles>
     <activeProfiles>
-        <activeProfile>wildfly-context</activeProfile>
-        <activeProfile>replace-context</activeProfile>
+        <activeProfile>Wildfly</activeProfile>
+        <activeProfile>CooperativeEditor</activeProfile>
     </activeProfiles>
 </settings>
 ```
@@ -47,7 +50,7 @@
 
 * Enter in `pom.xml` directory and run an Maven commad:
 
-``mvn compiler:compile resources:resources war:war wildfly:deploy``
+``mvn replacer:replace compiler:compile resources:resources war:war wildfly:deploy``
 
 * If you want to reinstall the application, use `wildfly:redeploy`
 
@@ -59,7 +62,7 @@
 clear
 git clone https://github.com/rodrigoprestesmachado/cooperative-editor
 cd cooperative-editor
-mvn compiler:compile resources:resources replacer:replace war:war wildfly:redeploy
+mvn replacer:replace compiler:compile resources:resources war:war wildfly:deploy
 cd ..
 rm -Rf cooperative-editor
 ```
