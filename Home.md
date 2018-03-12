@@ -34,6 +34,7 @@ JNI name `java:/CooperativeEditorDS`.
              <properties>
                  <replace.url>the url of your wildly server</replace.url>
                  <replace.port>the port of your wildfly server</replace.port>
+                 <replace.communication>the e-mail account</replace.communication> 
                  <replace.secret>the password of an e-mail account</replace.secret>
              </properties>
          </profile>
