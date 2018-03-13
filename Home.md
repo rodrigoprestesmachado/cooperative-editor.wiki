@@ -8,6 +8,26 @@
 1. In your Wildfly control panel, configure your a MySQL Datasource (Non-XA) to access the database through the following
 JNI name `java:/CooperativeEditorDS`. 
 
+# E-mail configuration
+Cooperative Editor sends e-mails to invite the users to join in one activity
+In `standalone/configuration/standalone.xml` file, find `<subsystem xmlns=”urn:jboss:domain:mail:3.0″>` and add:
+```xml
+<mail-session name=”java:/CooperativeEditorEmail” from=”cooperative.editor@gmail.com” jndi-name=”java:/CooperativeEditorEmail””>
+    <smtp-server password=”your password” username=”your gmail account” ssl=”true” 
+         outbound-socket-binding-ref=”mail-smtp-gmail”/>
+</mail-session>
+```
+
+After, find `<socket-binding-group name=”standard-sockets” default-interface=”public” port offset=”${jboss.socket.binding.port-offset:0}”>` and add:
+
+```xml
+<outbound-socket-binding name=”mail-smtp-gmail” source-port=”0″ fixed-source-port=”false”>
+    <remote-destination host=”smtp.gmail.com” port=”465″/>
+</outbound-socket-binding>
+```
+
+
+
 # Compilation, packaging and installation with Maven
 
 * The easiest way to use Cooperative Editor project is to install Maven on your machine. In Ubuntu, execute the following command:
@@ -34,8 +54,7 @@ JNI name `java:/CooperativeEditorDS`.
              <properties>
                  <replace.url>the url of your wildly server</replace.url>
                  <replace.port>the port of your wildfly server</replace.port>
-                 <replace.communication>the e-mail account</replace.communication> 
-                 <replace.secret>the password of an e-mail account</replace.secret>
+                 <replace.communication>the gmail account</replace.communication>
              </properties>
          </profile>
     </profiles>
@@ -45,6 +64,7 @@ JNI name `java:/CooperativeEditorDS`.
     </activeProfiles>
 </settings>
 ```
+
 * Download the Cooperative Editor project:
 
 ``git clone https://github.com/rodrigoprestesmachado/cooperative-editor``
