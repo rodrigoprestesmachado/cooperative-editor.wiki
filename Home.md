@@ -65,15 +65,13 @@ After, find `<socket-binding-group name=”standard-sockets” default-interface
 </settings>
 ```
 
-* Download the Cooperative Editor project:
+* Download the Cooperative Editor:
 
 ``git clone https://github.com/rodrigoprestesmachado/cooperative-editor``
 
 * Enter in `pom.xml` directory and run an Maven commad:
 
 ``mvn replacer:replace compiler:compile resources:resources war:war wildfly:deploy``
-
-* If you want to reinstall the application, use `wildfly:redeploy`
 
 * If you want, you can create a shell script in your Ubuntu server, for example:
 
