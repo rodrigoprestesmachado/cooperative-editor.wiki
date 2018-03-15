@@ -1,8 +1,12 @@
 # Cooperative Editor Environment
 
-* The Cooperative Editor is a JEE application running in Wildfly (10.1.0.Final) with MySQL (5.5) database over an Ubuntu Server (14.04 - trusty)
+* The Cooperative Editor is a JEE application tested in Wildfly (11.0.0.Final) with MySQL (5.5) database over an Ubuntu Server (14.04 - trusty)
 
-# MySQL configuration in Wildfly
+# Wildfly
+
+**An importante note:** to run Cooperation Editor, Wildfly must use `wildfly/standalone/configuration/standalone-full.xml ` version. Thus, rename the `standalone-full.xml` file to `standalone.xml`.
+
+# MySQL datasource
 
 1. Deploy an MySQL JDBC driver in the Wildfly 
 1. In your Wildfly control panel, configure your a MySQL Datasource (Non-XA) to access the database through the following
@@ -26,7 +30,16 @@ After, find `<socket-binding-group name=”standard-sockets” default-interface
 </outbound-socket-binding>
 ```
 
+Finally, find messaging-activemq session:
+```xml
+<subsystem xmlns="urn:jboss:domain:messaging-activemq:2.0">
+    <server name="default">
+```
+And add the Cooperative Editor queue:
 
+```xml
+<jms-queue name="CooperativeEditorEmailQueue" entries="java:/jms/queue/CooperativeEditorEmailQueue"/>
+```
 
 # Compilation, packaging and installation with Maven
 
