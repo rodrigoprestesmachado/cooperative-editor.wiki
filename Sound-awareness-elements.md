@@ -5,7 +5,7 @@
 | System Event | Awareness element |
 | --- | --- |
 | When the user connects | Abstract sound comparable with a bip (Earcon) + text-to-speech number of participants + text-to-speech word "participants" + Text-to-speech name of each connected user |
-| When another user connect or disconnect | text-to-speech of the user name who enters or leaves + text-to-speech of the word connect/disconnect  |
+| When another user connects or disconnects | text-to-speech of the user name who enters or leaves + text-to-speech of the word connect/disconnect  |
 | Send Message | Abstract sound similar a soap ball bursting (Earcon) transformed by one effect + text-to-speach name of message owner |
 | Receive Message | Abstract sound similar a soap ball bursting (Earcon) transformed by one effect |
 | Typing | Concrete sound of keyboard typing (Auditory Icon) transformed by one effect |
