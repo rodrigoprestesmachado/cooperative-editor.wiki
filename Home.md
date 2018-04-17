@@ -101,4 +101,4 @@ rm -Rf cooperative-editor
 
 # Load data
 
-Once installed, you can load some [sound effects ](https://github.com/rodrigoprestesmachado/cooperative-editor/blob/master/src/META-INF/sql/sound-effect.sql)
+Once installed, you can load some [sound effects ](https://github.com/rodrigoprestesmachado/cooperative-editor/blob/master/src/META-INF/sql/sound-effect.sql) in the data base
