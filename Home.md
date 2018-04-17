@@ -77,9 +77,6 @@ And add the Cooperative Editor queue:
     </activeProfiles>
 </settings>
 ```
-# Load data
-
-Once installed, you can load some [sound effects ](https://github.com/rodrigoprestesmachado/cooperative-editor/blob/master/src/META-INF/sql/sound-effect.sql)
 
 * Download the Cooperative Editor:
 
@@ -101,3 +98,7 @@ mvn replacer:replace compiler:compile resources:resources war:war wildfly:deploy
 cd ..
 rm -Rf cooperative-editor
 ```
+
+# Load data
+
+Once installed, you can load some [sound effects ](https://github.com/rodrigoprestesmachado/cooperative-editor/blob/master/src/META-INF/sql/sound-effect.sql)
