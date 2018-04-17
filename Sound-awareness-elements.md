@@ -9,6 +9,8 @@
 | Send Message | Abstract sound similar a soap ball bursting (Earcon) transformed by one effect + text-to-speach name of message owner |
 | Receive Message | Abstract sound similar a soap ball bursting (Earcon) transformed by one effect |
 | Typing | Concrete sound of keyboard typing (Auditory Icon) transformed by one effect |
+| Start editing | Abstract sound (Earcon) transformed by one effect  |
+| End editing | Abstract sound (Earcon) transformed by one effect  |
 
 ### Sound awareness by pull
 | Shortcut | Awareness element |
