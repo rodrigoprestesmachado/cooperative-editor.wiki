@@ -22,3 +22,9 @@
   * English  
   * Portuguese 
   * Spanish
+
+# Version 0.2.0 (in planning)
+
+* Time participation 
+* Activity (Circle of Writers) by rubric
+* Tactile awareness with Apple Watch
