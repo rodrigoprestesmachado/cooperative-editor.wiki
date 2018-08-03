@@ -2,24 +2,24 @@
 
 | Component | System Event | Type | Design element | Action |
 | :---: | --- | :---: | :---: | --- |
-| Participants | When the user connects | Push | Who,feedback | Plays an abstract sound (Earcon) of a sequence of notes that reminds a bell <br/>+<br/> Speaks through text-to-speech (TTS) the number of participants (users) + Speaks the word _participants_ (**note:** all messages are localized in Portuguese, Spanish and English) <br/>+<br/> Speaks the names of each connected user |
-|| When other user connects or disconnects | Push | Who, feedthrough | Speaks the name of the user who enters or leaves <br/>+<br/> Speaks the words _entered_ or _left_ |
-|| alt + shift + 1 | Pull | Who, feedback | Describes through TTS the number of the rounds of each participant  |
-|| crtl + 1 | Navigation and push | Feedback | Moves the cursor to the top of the list of connected participants <br/>+<br/> Plays an Earcon that reminds a vibration |
-|Chat| When the user sends a message | Push | Who, Feedback | Plays an Earcon that remembers a soap ball bursting <br/>+<br/> Speaks the name of message owner|
-|| When the user receives a message | Push | Feedthrough | Plays an Earcon that remembers a soap ball bursting |
-|| When other user is typing | Push | Who, feedthrough | Concrete sound (Auditory Icon) of a user typing in a computer keyboard <br/>+<br/> after 50 characters, speaks the name of the user that is typing |
-|| alt + number <br/> (from 1 to 9) | Pull | Who, feedback | Speaks the latest messages according to the number entered through TTS |
-|| crtl + 2 | Navigation and push | Feedback| Moves the cursor to the chat input field <br/>+<br/> Plays an Earcon that reminds a vibration |
-| Rubric | When someone agreed that a goal was achieved | Push | Feedthrough | Plays an Earcon notification <br/>+<br/> The name of the users that agreed with that the goal was achieved |
-|| alt + shift + 2  | Pull | Who, feedback | Describes who agreed that a goal was achieved through TTS |
-|Editor| When the user or a college starts to edit a text | Push | Who, feedback (own user) and feedthrough (college) | Plays an Earcon notification <br/>+<br/> Speaks the name of the user who started to edit the text |
-|| When the user or college stops to edit a text | Push | Who, feedback (own user) and feedthrough (college) | Plays an Earcon notification <br/>+<br/> Speaks the name of the users who stoped to edit the text |
-|| When the user enables the history of contributions | Push | Feedback |  Plays an Earcon that remembers the beating of two pool balls |
-|| When the user advances in the history of contributions | Push | Who, feedback | Plays an Earcon that remembers the beating of two pool balls <br/>+<br/> Speaks the sequential number of the contribution <br/>+<br/> Speaks the name of the owner of the contribution  |
-|| When the user goes back in the history of contributions | Push | Who, feedback  |  Plays an Earcon that remembers the beating of two pool balls <br/>+<br/> Speaks the sequential number of the contribution <br/>+<br/> Speaks the name of the owner of the contribution |
-|| alt + shift + 3 | Pull | Feedback | Speaks the produced text |
-|| crtl + 3 | Navigation and push | Feedback | Moves the cursor to the editor area <br/>+<br/> Plays an Earcon that reminds a vibration |
+| Participants | When the user connects | Push | Who and feedback | Plays an abstract sound (Earcon) of a sequence of notes that reminds a bell <br/>+<br/> Speaks through text-to-speech (TTS) the number of connected participants (users) + Speaks the word _participants_ (**note:** all messages are localized in Portuguese, Spanish and English) <br/>+<br/> Speaks the names of each connected user |
+|| When other user connects or disconnects | Push | Who, what and feedthrough | Speaks the name of the user who enters or leaves <br/>+<br/> Speaks the words _entered_ or _left_ |
+|| alt + shift + 1 | Pull | Who, what and feedback | Describes through TTS the number of the rounds and status (free to participate, contributing or blocked) of each connected participant  |
+|| crtl + 1 | Navigation and push | What and feedback | Moves the cursor to the top of the list of connected participants <br/>+<br/> Plays an Earcon that reminds a vibration |
+|Chat| When the user sends a message | Push | What and feedback | Plays an Earcon that remembers a soap ball bursting |
+|| When the user receives a message | Push | Who, what and feedthrough | Plays an Earcon that remembers a soap ball bursting <br/>+<br/> Speaks the name of message owner |
+|| When other user is typing | Push | Who, what and feedthrough | Concrete sound (Auditory Icon) of a user typing in a computer keyboard <br/>+<br/> After 50 characters typed, speaks the name of the user that is typing |
+|| alt + number <br/> (from 1 to 9) | Pull | Who, what and feedback | Speaks the latest messages according to the number entered through TTS |
+|| crtl + 2 | Navigation and push | Feedback | Moves the cursor to the chat input field <br/>+<br/> Plays an Earcon that reminds a vibration |
+| Rubric | When someone agreed that a goal was achieved | Push | Who, what and feedthrough | Plays an Earcon notification <br/>+<br/> The name of the users that agreed with that the goal was achieved |
+|| alt + shift + 2  | Pull | Who, what and feedback | Describes who agreed that a goal was achieved through TTS |
+|Editor| When the user or a college starts to edit a text | Push | Who, what and feedback (own user) or feedthrough (college) | Plays an Earcon notification <br/>+<br/> Speaks the name of the user who started to edit the text |
+|| When the user or college stops to edit a text | Push | Who, what and feedback (own user) or feedthrough (college) | Plays an Earcon notification <br/>+<br/> Speaks the name of the users who stoped to edit the text |
+|| When the user enables the history of contributions | Push | What and feedback |  Plays an Earcon that remembers the beating of two pool balls |
+|| When the user advances in the history of contributions | Push | Who, what, how and feedback | Plays an Earcon that remembers the beating of two pool balls <br/>+<br/> Speaks the sequential number of the contribution <br/>+<br/> Speaks the name of the owner of the contribution  |
+|| When the user goes back in the history of contributions | Push | Who, what, how and feedback  |  Plays an Earcon that remembers the beating of two pool balls <br/>+<br/> Speaks the sequential number of the contribution <br/>+<br/> Speaks the name of the owner of the contribution |
+|| alt + shift + 3 | Pull | What and feedback | Speaks the produced text |
+|| crtl + 3 | Navigation and push | What and feedback | Moves the cursor to the editor area <br/>+<br/> Plays an Earcon that reminds a vibration |
 
 
 
