@@ -3,7 +3,7 @@
 | Component | System Event | Type | Design element | Action |
 | :---: | --- | :---: | :---: | --- |
 | Participants | When the user connects | Push | Availability, who and feedback | Plays an abstract sound (Earcon) of a sequence of notes that reminds a bell <br/>+<br/> Speaks through text-to-speech (TTS) the number of connected participants (users) + Speaks the word _participants_ (**note:** all messages are localized in Portuguese, Spanish and English) <br/>+<br/> Speaks the names of each connected user |
-|| When other user connects or disconnects | Push | Who, what and feedthrough | Speaks the name of the user who enters or leaves <br/>+<br/> Speaks the words _entered_ or _left_ |
+|| When other user connects or disconnects | Push | Who, what and feedthrough | Speaks the name of the user who enters or leaves <br/>+<br/> Speaks the words _joined_ or _left_ |
 || alt + shift + 1 | Pull | Who, what and feedback | Describes through TTS the number of the rounds and status (free to participate, contributing or blocked) of each connected participant  |
 || crtl + 1 | Navigation and push | What and feedback | Moves the cursor to the top of the list of connected participants <br/>+<br/> Plays an Earcon that reminds a vibration |
 |Chat| When the user sends a message | Push | Message delivery, what and feedback | Plays an Earcon that remembers a soap ball bursting |
